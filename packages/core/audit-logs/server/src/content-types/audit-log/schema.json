@@ -1,0 +1,75 @@
+{
+  "collectionName": "content_api_audit_logs",
+  "info": {
+    "singularName": "audit-log",
+    "pluralName": "audit-logs",
+    "displayName": "Audit Log",
+    "description": "Stores audit trail of all content changes"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {
+    "content-manager": {
+      "visible": false
+    },
+    "content-type-builder": {
+      "visible": false
+    }
+  },
+  "attributes": {
+    "contentType": {
+      "type": "string",
+      "required": true
+    },
+    "action": {
+      "type": "enumeration",
+      "enum": ["create", "update", "delete"],
+      "required": true
+    },
+    "recordId": {
+      "type": "string",
+      "required": true
+    },
+    "userId": {
+      "type": "integer"
+    },
+    "timestamp": {
+      "type": "datetime",
+      "required": true
+    },
+    "changedFields": {
+      "type": "json"
+    },
+    "metadata": {
+      "type": "json"
+    }
+  },
+  "indexes": [
+    {
+      "name": "audit_logs_content_type_index",
+      "columns": ["content_type"],
+      "type": null
+    },
+    {
+      "name": "audit_logs_user_id_index",
+      "columns": ["user_id"],
+      "type": null
+    },
+    {
+      "name": "audit_logs_timestamp_index",
+      "columns": ["timestamp"],
+      "type": null
+    },
+    {
+      "name": "audit_logs_action_index",
+      "columns": ["action"],
+      "type": null
+    },
+    {
+      "name": "audit_logs_record_id_index",
+      "columns": ["record_id"],
+      "type": null
+    }
+  ]
+}
