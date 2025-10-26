@@ -22,6 +22,7 @@ export default (strapi: Core.Strapi) => {
   registerAdminRoutes(strapi);
   registerAPIRoutes(strapi);
   registerPluginRoutes(strapi);
+  registerCoreModuleRoutes(strapi);
 };
 
 /**
@@ -123,4 +124,29 @@ const instantiateRouterInputs = (
 
     return { ...record, [key]: isCallback ? inputOrCallback({ strapi }) : inputOrCallback };
   }, {});
+};
+
+/**
+ * Register core module routes (e.g. audit-logs)
+ */
+const registerCoreModuleRoutes = (strapi: Core.Strapi) => {
+  // Register audit-logs routes
+  try {
+    const auditLogsModule = require('@strapi/audit-logs/server/src');
+    const module = auditLogsModule.default || auditLogsModule;
+    
+    if (module.routes) {
+      const router = module.routes;
+      const generateRouteScope = createRouteScopeGenerator('audit-logs::');
+      
+      router.routes?.forEach((route: Core.RouteInput) => {
+        generateRouteScope(route);
+        route.info = { ...route.info, pluginName: 'audit-logs' };
+      });
+      
+      strapi.server.routes(router);
+    }
+  } catch (error) {
+    // Module not found or error loading, skip
+  }
 };

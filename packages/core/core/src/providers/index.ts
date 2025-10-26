@@ -5,6 +5,7 @@ import registries from './registries';
 import sessionManager from './session-manager';
 import telemetry from './telemetry';
 import webhooks from './webhooks';
+import auditLogs from './audit-logs';
 
 import type { Provider } from './provider';
 
@@ -16,4 +17,5 @@ export const providers: Provider[] = [
   webhooks,
   telemetry,
   cron,
+  auditLogs,
 ];

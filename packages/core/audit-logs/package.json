@@ -1,0 +1,45 @@
+{
+  "name": "@strapi/audit-logs",
+  "version": "5.0.0",
+  "description": "Strapi audit logs module for tracking content changes",
+  "license": "SEE LICENSE IN LICENSE",
+  "author": {
+    "name": "Strapi Solutions SAS",
+    "email": "hi@strapi.io",
+    "url": "https://strapi.io"
+  },
+  "maintainers": [
+    {
+      "name": "Strapi Solutions SAS",
+      "email": "hi@strapi.io",
+      "url": "https://strapi.io"
+    }
+  ],
+  "exports": {
+    ".": "./dist/server/src/index.js",
+    "./server/src": "./dist/server/src/index.js",
+    "./package.json": "./package.json"
+  },
+  "types": "./dist/server/src/index.d.ts",
+  "files": [
+    "dist/"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "clean": "run -T rimraf ./dist",
+    "prepublishOnly": "npm run clean && npm run build",
+    "watch": "tsc -w"
+  },
+  "dependencies": {
+    "@strapi/types": "workspace:*",
+    "@strapi/utils": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/koa": "2.13.4",
+    "typescript": "5.3.2"
+  },
+  "engines": {
+    "node": ">=18.0.0 <=22.x.x",
+    "npm": ">=10.0.0"
+  }
+}
