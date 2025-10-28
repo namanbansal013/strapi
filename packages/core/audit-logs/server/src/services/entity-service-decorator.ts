@@ -36,12 +36,15 @@ export function createAuditDecorator(strapi: Core.Strapi) {
         const result = await oldService.update.call(this, uid, entityId, params);
         const ctx = strapi.requestContext.get();
         
-        process.nextTick(() => {
-          const diff = auditLogger.calculateDiff(before, result);
-          if (Object.keys(diff).length > 0) {
-            auditLogger.logUpdate(uid, entityId, diff, ctx?.state?.user);
-          }
-        });
+        // Only log if both before and result exist (entity was found and updated)
+        if (before && result) {
+          process.nextTick(() => {
+            const diff = auditLogger.calculateDiff(before, result);
+            if (Object.keys(diff).length > 0) {
+              auditLogger.logUpdate(uid, entityId, diff, ctx?.state?.user);
+            }
+          });
+        }
         
         return result;
       },
@@ -55,9 +58,12 @@ export function createAuditDecorator(strapi: Core.Strapi) {
         const result = await oldService.delete.call(this, uid, entityId, params);
         const ctx = strapi.requestContext.get();
         
-        process.nextTick(() => {
-          auditLogger.logDelete(uid, entityId, before, ctx?.state?.user);
-        });
+        // Only log if entity existed before deletion
+        if (before) {
+          process.nextTick(() => {
+            auditLogger.logDelete(uid, entityId, before, ctx?.state?.user);
+          });
+        }
         
         return result;
       },
